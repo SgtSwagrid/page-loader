@@ -15,6 +15,10 @@ scalacOptions ++= Seq(
   "-explain-cyclic",
 )
 
+// Asset Loader is built from source, at the commit which
+// `project/sources.properties` pins.
+def assetLoader(id: String) = Sources.project("SgtSwagrid/asset-loader", id)
+
 lazy val `page-loader` = project
   .in(file("."))
   .enablePlugins(ScalaUnidocPlugin)
@@ -41,11 +45,17 @@ lazy val `page-loader-common` = projectMatrix
     // so they are pinned to this build's own base:
     sourceDirectory :=
       (ThisBuild / baseDirectory).value / "core" / "common" / "src",
-    libraryDependencies +=
-      "com.alecdorrington" %% "asset-loader-common" % "0.2.5",
   )
-  .jvmPlatform(scalaVersions = Seq(scala3))
-  .jsPlatform(scalaVersions = Seq(scala3))
+  .jvmPlatform(
+    scalaVersions = Seq(scala3),
+    axisValues = Nil,
+    configure = _.dependsOn(assetLoader("asset-loader-common")),
+  )
+  .jsPlatform(
+    scalaVersions = Seq(scala3),
+    axisValues = Nil,
+    configure = _.dependsOn(assetLoader("asset-loader-commonJS")),
+  )
 
 lazy val `page-loader-client` = project
   .in(file("core/client"))
@@ -59,12 +69,14 @@ lazy val `page-loader-client` = project
 
 lazy val `page-loader-tapir` = project
   .in(file("tapir/server"))
-  .dependsOn(`page-loader-tapir-common`.jvm(scala3))
+  .dependsOn(
+    `page-loader-tapir-common`.jvm(scala3),
+    assetLoader("asset-loader-tapir"),
+  )
   .settings(
     name          := "page-loader-tapir",
     packagePrefix := "com.alecdorrington.pageloader.tapir",
     libraryDependencies ++= Seq(
-      "com.alecdorrington"            %% "asset-loader-tapir"       % "0.2.5",
       "com.softwaremill.sttp.tapir"   %% "tapir-core"               % "1.14.1",
       "com.softwaremill.sttp.tapir"   %% "tapir-prometheus-metrics" % "1.14.1",
       "com.softwaremill.sttp.tapir"   %% "tapir-swagger-ui-bundle"  % "1.14.1",
@@ -84,13 +96,19 @@ lazy val `page-loader-tapir-common` = projectMatrix
     // so they are pinned to this build's own base:
     sourceDirectory :=
       (ThisBuild / baseDirectory).value / "tapir" / "common" / "src",
-    libraryDependencies ++= Seq(
-      "com.alecdorrington"          %% "asset-loader-tapir-common" % "0.2.5",
-      "com.softwaremill.sttp.tapir" %% "tapir-core"                % "1.13.33",
-    ),
+    libraryDependencies +=
+      "com.softwaremill.sttp.tapir" %% "tapir-core" % "1.13.33",
   )
-  .jvmPlatform(scalaVersions = Seq(scala3))
-  .jsPlatform(scalaVersions = Seq(scala3))
+  .jvmPlatform(
+    scalaVersions = Seq(scala3),
+    axisValues = Nil,
+    configure = _.dependsOn(assetLoader("asset-loader-tapir-common")),
+  )
+  .jsPlatform(
+    scalaVersions = Seq(scala3),
+    axisValues = Nil,
+    configure = _.dependsOn(assetLoader("asset-loader-tapir-commonJS")),
+  )
 
 lazy val `page-loader-laminar` = project
   .in(file("laminar/client"))
