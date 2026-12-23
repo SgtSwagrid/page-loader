@@ -15,9 +15,15 @@ scalacOptions ++= Seq(
   "-explain-cyclic",
 )
 
-// Asset Loader is built from source, at the commit which
-// `project/sources.properties` pins.
-def assetLoader(id: String) = Sources.project("SgtSwagrid/asset-loader", id)
+// Asset Loader, my own library, is built from source at this commit of its
+// repository (see `Sources`). Before a release, it must be the commit of one.
+val assetLoaderCommit = "738259ebd64386452f4c6efcf041aa36ddbcd243"
+
+def assetLoader(id: String) = Sources.project(
+  "SgtSwagrid/asset-loader",
+  assetLoaderCommit,
+  id,
+)
 
 lazy val `page-loader` = project
   .in(file("."))
