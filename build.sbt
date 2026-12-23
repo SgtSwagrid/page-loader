@@ -77,10 +77,10 @@ lazy val `page-loader-tapir` = project
     name          := "page-loader-tapir",
     packagePrefix := "com.alecdorrington.pageloader.tapir",
     libraryDependencies ++= Seq(
-      "com.softwaremill.sttp.tapir"   %% "tapir-core"               % "1.14.1",
-      "com.softwaremill.sttp.tapir"   %% "tapir-prometheus-metrics" % "1.14.1",
-      "com.softwaremill.sttp.tapir"   %% "tapir-swagger-ui-bundle"  % "1.14.1",
-      "com.softwaremill.sttp.client4" %% "fs2"                      % "4.1.3",
+      "com.softwaremill.sttp.tapir"   %% "tapir-core"               % "1.14.5",
+      "com.softwaremill.sttp.tapir"   %% "tapir-prometheus-metrics" % "1.14.5",
+      "com.softwaremill.sttp.tapir"   %% "tapir-swagger-ui-bundle"  % "1.14.5",
+      "com.softwaremill.sttp.client4" %% "fs2"                      % "4.1.6",
     ),
   )
 
