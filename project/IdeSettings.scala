@@ -27,13 +27,11 @@ object IdeSettings extends AutoPlugin:
         file(".metals"),
         file(".bsp"),
         file(".bloop"),
-        file(".jvmopts"),
         file("project/project"),
 
         // IDEs
         file(".idea"),
         file(".vscode"),
-        file(".devcontainer"),
         file(".editorconfig"),
         file(".scalafmt.conf"),
 
@@ -44,11 +42,9 @@ object IdeSettings extends AutoPlugin:
         file("LICENSE.md"),
 
         // Agents
-        file("CLAUDE.md"),
+        file("AGENTS.md"),
         file(".claude"),
-        file(".mcp.json"),
-        file(".playwright.mcp"),
-        file(".scala-steward.conf"),
+        file(".playwright-mcp"),
       )
 
       recursive ++ rootOnly
