@@ -1,9 +1,28 @@
 import IdeSettings.packagePrefix
+import org.scalajs.jsenv.nodejs.NodeJSEnv
 import org.scalajs.sbtplugin.ScalaJSPlugin
-import sbt._
-import sbt.Keys._
-import sbtunidoc.BaseUnidocPlugin.autoImport.*
 import sbtunidoc.ScalaUnidocPlugin
+
+ThisBuild / description :=
+  "A simple loader for Scala.js webpages with client-side rendering."
+
+ThisBuild / homepage := Some(url("https://alecdorrington.com/page-loader"))
+
+ThisBuild / organization         := "com.alecdorrington"
+ThisBuild / organizationName     := "Alec Dorrington"
+ThisBuild / organizationHomepage := Some(url("https://alecdorrington.com"))
+
+ThisBuild / versionScheme := Some("strict")
+
+ThisBuild / licenses :=
+  List("MIT" -> url("https://opensource.org/licenses/MIT"))
+
+ThisBuild / developers := List(Developer(
+  id = "SgtSwagrid",
+  name = "Alec Dorrington",
+  email = "alecdorrington@gmail.com",
+  url = url("https://github.com/SgtSwagrid"),
+))
 
 val scala3 = "3.9.0"
 
@@ -14,6 +33,13 @@ scalacOptions ++= Seq(
   "-explain-types",
   "-explain-cyclic",
 )
+
+// Whatever is compiled to JavaScript runs in the Node.js that sbt downloads
+// itself (see `ManagedNode`), never in one on the `PATH`.
+ThisBuild / jsEnv := Def.uncached {
+  val node = ManagedNode.nodeExecutable.value.getAbsolutePath
+  NodeJSEnv(NodeJSEnv.Config().withExecutable(node))
+}
 
 // Asset Loader, my own library, is built from source at this commit of its
 // repository (see `Sources`). Before a release, it must be the commit of one.
@@ -37,7 +63,12 @@ lazy val `page-loader` = project
       )) *,
   )
   .settings(
-    ScalaUnidoc / unidoc / scalacOptions ++= Seq("-project", "Page Loader"),
+    // sbt already names the project to Scaladoc, after its artifact, so that
+    // name is replaced: an option given twice is warned of.
+    ScalaUnidoc / unidoc / scalacOptions ~= { options =>
+      val (before, after) = options.span(_ != "-project")
+      before ++ Seq("-project", "Page Loader") ++ after.drop(2)
+    },
   )
 
 /** Cross-compiled for JVM and JS. */
@@ -47,7 +78,7 @@ lazy val `page-loader-common` = projectMatrix
     name          := "page-loader-common",
     packagePrefix := "com.alecdorrington.pageloader",
 
-    // sbt 2.0.x resolves a matrix's sources against the working directory,
+    // sbt resolves a matrix's sources against the working directory,
     // so they are pinned to this build's own base:
     sourceDirectory :=
       (ThisBuild / baseDirectory).value / "core" / "common" / "src",
@@ -98,7 +129,7 @@ lazy val `page-loader-tapir-common` = projectMatrix
     name          := "page-loader-tapir-common",
     packagePrefix := "com.alecdorrington.pageloader.tapir",
 
-    // sbt 2.0.x resolves a matrix's sources against the working directory,
+    // sbt resolves a matrix's sources against the working directory,
     // so they are pinned to this build's own base:
     sourceDirectory :=
       (ThisBuild / baseDirectory).value / "tapir" / "common" / "src",
