@@ -20,8 +20,6 @@ It loads Scala.js-rendered webpages into memory so that they can be served by a 
 
 - When the user asks for help with a compilation or type error, start by running `sbt compile` to see the error for yourself.
   If there are many errors, making it unclear which one the user is referring to, ask them to clarify, and then focus only on that issue.
-- IntelliJ MCP integration is active. When a request seems to implicitly refer to something the user is looking at, always check
-  `mcp__ide__getDiagnostics` first to see which file(s) are open and get associated diagnostics (errors, warnings, and info hints with line numbers).
 
 #### Testing
 
@@ -51,7 +49,7 @@ It loads Scala.js-rendered webpages into memory so that they can be served by a 
 - Use `[X: {A as a, B, C}]` instead of `[X : B : C](using a: A[X])` for context bounds.
   In cases where the name for a context bound is specified but not used, remove the `as` clause entirely.
 - Never use the `implicit` keyword, always prefer `given` and `using` instead.
-- Format with `sbt scalafmtAll` before committing. In general, match your style to that defined in `.scalafmt.conf`.
+- Format with `sbt scalafmtRepo` before committing. In general, match your style to that defined in `.scalafmt.conf`.
 - When in doubt, follow the style of existing code in the repository.
 - Avoid qualified names when there is no reason to use them. Write e.g. `AdditiveMonoid` instead of `structures.AdditiveMonoid`, and add a proper import statement instead.
   - Exception 1: Things nested inside singleton objects, where the name in unclear without the object name as context.
