@@ -77,11 +77,6 @@ lazy val `page-loader-common` = projectMatrix
   .settings(
     name          := "page-loader-common",
     packagePrefix := "com.alecdorrington.pageloader",
-
-    // sbt resolves a matrix's sources against the working directory,
-    // so they are pinned to this build's own base:
-    sourceDirectory :=
-      (ThisBuild / baseDirectory).value / "core" / "common" / "src",
   )
   .jvmPlatform(
     scalaVersions = Seq(scala3),
@@ -128,11 +123,6 @@ lazy val `page-loader-tapir-common` = projectMatrix
   .settings(
     name          := "page-loader-tapir-common",
     packagePrefix := "com.alecdorrington.pageloader.tapir",
-
-    // sbt resolves a matrix's sources against the working directory,
-    // so they are pinned to this build's own base:
-    sourceDirectory :=
-      (ThisBuild / baseDirectory).value / "tapir" / "common" / "src",
     libraryDependencies +=
       "com.softwaremill.sttp.tapir" %% "tapir-core" % "1.13.33",
   )
